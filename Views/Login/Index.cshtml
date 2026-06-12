@@ -1,0 +1,10 @@
+﻿@{
+}
+<form action="/Login/Validate" method="post">
+    username :<input type="text" name="username"/><br/>
+    password:<input type="text" name="password" /><br/>
+    <input type="submit" value="Login"/>
+</form>
+    <div style="color:red">
+        <p>@ViewBag.msg</p>
+    </div>

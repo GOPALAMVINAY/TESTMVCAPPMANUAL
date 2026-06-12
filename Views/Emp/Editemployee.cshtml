@@ -1,0 +1,16 @@
+﻿@{
+    ViewData["title"] = "EDIT EMPLOYEE ";
+}
+
+@model TESTMVCAPPMANUAL.Models.EmpTable;
+
+<form asp-action="Editemployee" asp-controller="Emp" method="post">
+    <input type="hidden" name="Id" value="@Model.Id" /><br />
+    Name :<input type="text" name="Name" value="@Model.Name" /><br />
+    Email:<input type="text" name="Email" value="@Model.Email" /><br />
+    Password:<input type="text" name="Password" value="@Model.Password" /><br />
+    Mobile:<input type="text" name="Mobile" value="@Model.Mobile" /><br />
+    City :<input type="text" name="City" value="@Model.City" /><br />
+    <input type="submit" value="EDIT" />
+    <a href="/Emp/Getallemployee">GO BACK</a>
+</form>

@@ -1,0 +1,40 @@
+﻿@{
+    ViewData["title"] = "LIST EMPLOYEE DETAILS";
+    List<EmpTable> employee = ViewBag.employees;
+    <partial name="_partialview"/>
+}
+<h2> Welcome !-----@ViewBag.Name</h2>
+<h2> Welcome !-----@ViewBag.Role</h2>
+<h2>@TempData["success"]</h2>
+<h2>@TempData["Update"]</h2>
+<h2>@TempData["Delete"]</h2>
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>NAME</th>
+            <th>EMAIL</th>
+            <th>PASSWORD</th>
+            <th>MOBILE</th>
+            <th>CITY</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var emp in employee)
+        {
+            <tr>
+                <td>@emp.Id</td>
+                <td>@emp.Name</td>
+                <td>@emp.Email</td>
+                <td>@emp.Password</td>
+                <td>@emp.Mobile</td>
+                <td>@emp.City</td>
+              <td><a href="/Emp/Addemployee" >CREATE</a></td>
+               <td><a href="/Emp/Editemployee?empid=@emp.Id">EDIT</a></td>
+            <td><a href="/Emp/Details?empid=@emp.Id">DETAILS</a></td>
+                  <td><a href="/Emp/Deleteconfirmation?empid=@emp.Id" >DELETE</a></td> 
+            </tr>
+        }
+    </tbody>
+</table>
+
